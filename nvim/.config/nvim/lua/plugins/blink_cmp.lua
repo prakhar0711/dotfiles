@@ -138,7 +138,7 @@ return {
 
 		signature = {
 			enabled = true,
-			window = { border = "rounded", treesitter_highlighting = true, show_documentation = true },
+			window = { border = "single", treesitter_highlighting = true, show_documentation = true },
 		},
 
 		appearance = {
@@ -156,13 +156,13 @@ return {
 				auto_show_delay_ms = 500,
 				treesitter_highlighting = true,
 				window = {
-					border = "rounded",
+					border = "single",
 				},
 			},
 
 			menu = {
 				auto_show = true,
-				border = "rounded",
+				border = "single",
 
 				winhighlight = "Normal:BlinkCmpMenu,"
 					.. "FloatBorder:BlinkCmpMenuBorder,"
