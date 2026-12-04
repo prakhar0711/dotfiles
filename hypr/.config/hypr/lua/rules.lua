@@ -31,6 +31,12 @@ hl.window_rule({
 	match = { class = "^(code)$" },
 	opacity = "0.8 0.5",
 })
+-- Example if your Lua API exposes a rule helper or structured table
+hl.window_rule({
+	match = { class = "^(firefox|chromium|google-chrome|brave-browser)$" },
+	no_blur = true,
+	opaque = true,
+})
 
 -- Neovim=specific window rules
 -- hl.window_rule({

@@ -4,6 +4,7 @@ hl.monitor({ output = "eDP-2", mode = "2560x1600@240", position = "0x0", scale =
 
 -- General Look, Decoration & Hardware Configs
 hl.config({
+	xwayland = { force_zero_scaling = true },
 	animations = {
 		enabled = true,
 		bezier = {
@@ -43,17 +44,16 @@ hl.config({
 		shadow = { enabled = true, range = 28, render_power = 4, color = "rgba(00000099)" },
 		blur = {
 			enabled = true,
-			size = 8,
-			passes = 4,
+			size = 6,
+			passes = 3,
 			noise = 0,
-			vibrancy = 0.35,
-			vibrancy_darkness = 0.35,
+			vibrancy = 0,
 			contrast = 2,
 			new_optimizations = true,
 			ignore_opacity = true,
 			brightness = 0.6,
-			xray = false,
-			popups = true,
+			xray = true,
+			popups = false,
 			special = false,
 		},
 	},

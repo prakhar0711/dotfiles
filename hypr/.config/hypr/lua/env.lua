@@ -8,6 +8,9 @@ _G.browser = "brave-origin"
 
 hl.env("ZDOTDIR", os.getenv("HOME") .. "/.config/zsh")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("GDK_SCALE", "2")
+hl.env("QT_SCALE_FACTOR", "1.25")
+hl.env("XCURSOR_SIZE", "32")
 -- hl.env("GTK_THEME", "Material-Dark")
 -- hl.env("QT_STYLE_OVERRIDE", "Fusion")
 hl.env("XDG_SESSION_TYPE", "wayland")
