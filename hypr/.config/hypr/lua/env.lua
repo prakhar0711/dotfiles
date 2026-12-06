@@ -1,5 +1,5 @@
 -- Global Variable Definitions (Exported globally for binds/rules)
-_G.terminal = "footclient --app-id=foot"
+_G.terminal = "foot"
 _G.fileManager = "luciole"
 _G.menu = "rofi -show drun"
 _G.browser = "brave-origin"

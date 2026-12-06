@@ -130,10 +130,10 @@ return {
 		})
 
 		require("mason").setup({
-			registries = {
-				"github:mason-org/mason-registry",
-				"github:Crashdummyy/mason-registry",
-			},
+			-- registries = {
+			-- 	"github:mason-org/mason-registry",
+			-- 	"github:Crashdummyy/mason-registry",
+			-- },
 		})
 		-- 4. MASON TOOL INSTALLER
 		require("mason-tool-installer").setup({

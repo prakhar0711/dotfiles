@@ -1,6 +1,6 @@
 -- Monitors
-hl.monitor({ output = "eDP-1", mode = "2560x1600@240", position = "0x0", scale = "1" })
-hl.monitor({ output = "eDP-2", mode = "2560x1600@240", position = "0x0", scale = "1" })
+hl.monitor({ output = "eDP-1", mode = "2560x1600@240", position = "auto", scale = "1" })
+hl.monitor({ output = "eDP-2", mode = "2560x1600@240", position = "auto", scale = "1" })
 
 -- General Look, Decoration & Hardware Configs
 hl.config({
@@ -44,8 +44,8 @@ hl.config({
 		shadow = { enabled = true, range = 28, render_power = 4, color = "rgba(00000099)" },
 		blur = {
 			enabled = true,
-			size = 6,
-			passes = 3,
+			size = 8,
+			passes = 2,
 			noise = 0,
 			vibrancy = 0,
 			contrast = 2,
@@ -70,7 +70,7 @@ hl.config({
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
-		vrr = 1,
+		vrr = 0,
 		mouse_move_enables_dpms = true,
 		key_press_enables_dpms = true,
 		animate_manual_resizes = false,

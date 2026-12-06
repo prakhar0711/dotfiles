@@ -1,6 +1,6 @@
 hl.on("hyprland.start", function()
 	hl.exec_cmd("noctalia")
-	hl.exec_cmd("foot --server")
+	-- hl.exec_cmd("foot --server")
 	-- hl.exec_cmd("~/.config/hypr/scripts/battery.sh &")
 	-- hl.exec_cmd("~/.config/hypr/scripts/network.sh &")
 	-- hl.exec_cmd("~/.config/hypr/scripts/powersave.sh &")

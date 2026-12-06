@@ -9,3 +9,4 @@ autoconfig.yml
 quickmarks/
 quickmarks
 themes
+.luarc.json
