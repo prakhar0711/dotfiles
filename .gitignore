@@ -10,3 +10,4 @@ quickmarks/
 quickmarks
 themes
 .luarc.json
+*.bak

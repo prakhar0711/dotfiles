@@ -211,7 +211,7 @@ return {
 		name = "rose-pine",
 		opts = {
 			dim_inactive_windows = true,
-			styles = { transparency = true },
+			styles = { transparency = false },
 		},
 	},
 }

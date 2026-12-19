@@ -20,13 +20,13 @@ hl.window_rule({
 	no_focus = true,
 })
 
--- Terminal-specific opacity rules (Active: 0.9, Inactive: 0.5)
-hl.window_rule({
-	name = "terminal-opacity-rules",
-	match = { class = "^(kitty|Alacritty|foot|wezterm)$" },
-	xray = true,
-	opacity = "0.9 override 0.6",
-})
+-- -- Terminal-specific opacity rules (Active: 0.9, Inactive: 0.5)
+-- hl.window_rule({
+-- 	name = "terminal-opacity-rules",
+-- 	match = { class = "^(kitty|Alacritty|foot|wezterm)$" },
+-- 	xray = true,
+-- 	opacity = "0.9 override 0.6",
+-- })
 hl.window_rule({
 	name = "vscode",
 	match = { class = "^(code)$" },
