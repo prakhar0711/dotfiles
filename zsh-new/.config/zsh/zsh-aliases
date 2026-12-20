@@ -28,4 +28,4 @@ alias slock='i3lock-fancy'
 alias fman="print -l ${(k)commands} | fzf | xargs man"
 alias tube="cd $HOME/GopherTube/ && ./gophertube"
 alias vi="vim"
-
+alias lg="lazygit"

@@ -5,22 +5,9 @@ hl.monitor({ output = "eDP-2", mode = "2560x1600@240", position = "auto", scale 
 -- General Look, Decoration & Hardware Configs
 hl.config({
 	xwayland = { force_zero_scaling = false },
-	animations = {
-		enabled = true,
-		bezier = {
-			{ "smoothResize", 0.25, 1, 0.5, 1 },
-		},
-
-		-- Apply the curve to windows and resizes
-		-- syntax: { event, enable, speed, curve, style }
-		animation = {
-			{ "windows", true, 4, "smoothResize", "slide" },
-			{ "windowsMove", true, 4, "smoothResize" },
-		},
-	},
 	general = {
-		gaps_in = 4,
-		gaps_out = 5,
+		gaps_in = 6,
+		gaps_out = 12,
 		border_size = 0,
 		col = { active_border = "rgba(33ccffee)", inactive_border = "rgba(595959aa)" },
 		resize_on_border = true,
@@ -35,7 +22,7 @@ hl.config({
 		column_width = 1,
 	},
 	decoration = {
-		rounding = 25,
+		rounding = 16,
 		rounding_power = 2,
 		-- active_opacity = 1,
 		inactive_opacity = 0.8,
@@ -43,9 +30,9 @@ hl.config({
 		dim_strength = 0.7,
 		shadow = { enabled = true, range = 18, render_power = 4, color = "rgba(00000099)" },
 		blur = {
-			enabled = true,
-			size = 8,
-			passes = 2,
+			enabled = false,
+			size = 6,
+			passes = 1,
 			noise = 0,
 			vibrancy = 0,
 			contrast = 2,
@@ -86,22 +73,42 @@ hl.config({
 hl.device({ name = "epic-mouse-v1", sensitivity = -0.5, accel_profile = "flat" })
 
 -- =============================================================================
--- BEZIER CURVES & ANIMATIONS
+-- ANIMATIONS & BEZIER CURVES
 -- =============================================================================
-hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
-hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
-hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
-hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
+-- Bezier curves
+hl.curve("easeOutQuint", {
+	type = "bezier",
+	points = { { 0.23, 1 }, { 0.32, 1 } },
+})
+
+hl.curve("almostLinear", {
+	type = "bezier",
+	points = { { 0.5, 0.5 }, { 0.75, 1 } },
+})
+
+hl.curve("linear", {
+	type = "bezier",
+	points = { { 0, 0 }, { 1, 1 } },
+})
+
+hl.curve("smoothResize", {
+	type = "bezier",
+	points = { { 0.25, 1 }, { 0.5, 1 } },
+})
+
+-- Animation definitions
 hl.animation({ leaf = "global", enabled = true, speed = 8, bezier = "easeOutQuint" })
+
 hl.animation({ leaf = "windows", enabled = true, speed = 4, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 3.5, bezier = "easeOutQuint", style = "popin 85%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "linear", style = "popin 85%" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 2, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.8, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 3.2, bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "easeOutQuint", style = "popin 85%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "smoothResize" })
 
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 2, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 2, bezier = "almostLinear" })
+
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "easeOutQuint", style = "slide" })
 -- Terminal specific opacity rules
 -- Or if you use Alacritty:
 -- hl.windowrulev2({ rule = "opacity 0.9 0.5", class = "^(Alacritty)$" })

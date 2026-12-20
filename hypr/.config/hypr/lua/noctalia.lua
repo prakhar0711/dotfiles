@@ -1,28 +1,19 @@
 hl.layer_rule({
-	name = "noctalia-blur",
+	name = "noctalia",
 	match = {
-		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$",
+		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
 	},
+	no_anim = true,
 	ignore_alpha = 0.5,
 	blur = true,
 	blur_popups = true,
 })
--- hl.layer_rule({
--- 	name = "noctalia",
--- 	match = {
--- 		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
--- 	},
--- 	no_anim = true,
--- 	ignore_alpha = 0.5,
--- 	blur = true,
--- 	blur_popups = true,
--- })
 
 local ipc = "noctalia msg "
 
 -- Core binds
 hl.bind(mainMod .. "+SHIFT+D", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind(mainMod .. "+C", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 hl.bind(mainMod .. "+SHIFT+period", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
