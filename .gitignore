@@ -11,3 +11,4 @@ quickmarks
 themes
 .luarc.json
 *.bak
+noctalia.toml

@@ -1,0 +1,365 @@
+
+# ==============================================================================
+# UMBRIEL 1.1.0
+# Port of my Hyprland configuration
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------------------------
+
+[general]
+mod_key = "Alt"
+
+autostart = [
+    "noctalia",
+    "cliphist daemon",
+    "wl-paste --type text --watch cliphist store",
+    "wl-paste --type image --watch cliphist store"
+]
+
+show_cheatsheet = false
+
+# Preserve NVIDIA synchronization workaround on hybrid graphics.
+nvidia_sync_workaround = true
+
+# ------------------------------------------------------------------------------
+# OUTPUT
+# ------------------------------------------------------------------------------
+
+[output.eDP-2]
+mode = "2560x1600@240"
+position = [0, 0]
+scale = 1.0
+
+# Hyprland had VRR disabled and tearing disabled.
+vrr = "disabled"
+tearing = false
+
+# Five named workspaces, all belonging to the laptop display.
+workspaces = ["1", "2", "3", "4", "5"]
+
+# ------------------------------------------------------------------------------
+# ENVIRONMENT
+# ------------------------------------------------------------------------------
+
+[environment]
+ZDOTDIR = "/home/pp/.config/zsh"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+GTK_SCALE = "2"
+QT_SCALE_FACTOR = "2"
+XCURSOR_SIZE = "32"
+
+# XDG_SESSION_TYPE is managed by Umbriel and must not be overridden.
+
+# ------------------------------------------------------------------------------
+# INPUT
+# ------------------------------------------------------------------------------
+
+[input.keyboard]
+layout = "us"
+
+[input.touchpad]
+natural_scroll = true
+tap = true
+
+[input.mouse]
+sensitivity = 0.0
+accel_profile = "flat"
+
+[input.focus]
+follows_mouse = "sloppy"
+
+# Existing device-specific mouse settings.
+[[input.device]]
+name = "epic-mouse-v1"
+sensitivity = -0.5
+accel_profile = "flat"
+
+# ------------------------------------------------------------------------------
+# LAYOUT
+# ------------------------------------------------------------------------------
+
+[layout]
+mode = "scrolling"
+
+# Equivalent to Hyprland gaps_in = 6.
+gap = 6
+
+# Available column width presets.
+extent_presets = [0.5, 0.667, 1.0]
+
+[layout.scrolling]
+# Equivalent to Hyprland column_width = 1.
+default_extent_fraction = 1.0
+
+center_underfull_strip = true
+center_focused = "never"
+center_on_overview_select = false
+
+# ------------------------------------------------------------------------------
+# APPEARANCE
+# ------------------------------------------------------------------------------
+
+[appearance]
+prefer_no_csd = true
+
+# Hyprland border_size = 0.
+border_width = 1
+outer_border_width = 0
+
+corner_radius = 16
+
+
+[appearance.shadow]
+enabled = false
+softness =12
+offset_x = 0
+offset_y = 2
+
+# ------------------------------------------------------------------------------
+# BLUR
+# ------------------------------------------------------------------------------
+
+[appearance.blur]
+enabled = false
+
+# Prevent applications from independently requesting blur.
+client_requests = false
+
+# Use cached wallpaper blur instead of continuously sampling live windows.
+optimized = true
+
+passes = 1
+radius = 6
+noise = 0.0
+brightness = 1
+contrast = 2.0
+saturation = 1.0
+
+# ------------------------------------------------------------------------------
+# ANIMATIONS
+# ------------------------------------------------------------------------------
+
+[animation]
+enabled = true
+duration_ms = 240
+curve = "0.16,1,0.3,1"
+
+# Window opening
+[animation.windows_in]
+enabled = true
+duration_ms = 220
+curve = "0.16,1,0.3,1"
+style = "popin"
+scale = 0.96
+
+# Window closing
+[animation.windows_out]
+enabled = true
+duration_ms = 180
+curve = "easeout"
+style = "popin"
+scale = 0.98
+
+# Window movement and scrolling layout reflow
+[animation.windows_move]
+enabled = true
+duration_ms = 260
+curve = "0.16,1,0.3,1"
+
+# Window resizing
+[animation.windows_resize]
+enabled = true
+duration_ms = 240
+curve = "0.16,1,0.3,1"
+
+# Focus transitions and opacity changes
+[animation.windows_opacity]
+enabled = true
+duration_ms = 160
+curve = "easeout"
+
+# Workspace transitions
+[animation.workspaces]
+enabled = true
+duration_ms = 300
+style = "slide"
+curve = "0.16,1,0.3,1"
+
+# Overview
+[animation.overview]
+enabled = true
+duration_ms = 280
+curve = "0.16,1,0.3,1"
+workspace_curve = "0.16,1,0.3,1"
+
+# Scratchpad
+[animation.scratchpad]
+enabled = true
+duration_ms = 220
+curve = "easeout"
+dim = 0.0
+blur = false
+
+# Noctalia handles its own layer animations.
+[animation.layers]
+enabled = false
+# ------------------------------------------------------------------------------
+# KEYBINDINGS
+# ------------------------------------------------------------------------------
+
+[keybinds]
+
+# Applications
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+X" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "spawn brave-origin", repeat = false }
+"Mod+B" = { action = "spawn luciole", repeat = false }
+
+# Window states
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+
+# Lock screen
+"Mod+Shift+I" = { action = "spawn noctalia msg session lock", repeat = false }
+
+# Configuration reload
+"Mod+Shift+Y" = "config-reload"
+
+# Logout
+"Mod+Shift+U" = { action = "spawn wlogout --protocol layer-shell -b 4 -T 400 -B 400", repeat = false }
+
+# Clipboard history - Super + V
+"Super+V" = "spawn sh -c 'cliphist list | rofi -dmenu | cliphist decode | wl-copy'"
+
+# Noctalia controls
+"Mod+Shift+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+C" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Shift+Period" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+
+# Window switcher
+"Mod+Tab" = "spawn noctalia msg window-switcher"
+
+# Screenshots
+"Print" = "spawn noctalia msg screenshot-region"
+
+# Directional focus
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-down"
+
+# Move windows
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+
+# Workspaces
+"Mod+Q" = "workspace-switch 1"
+"Mod+W" = "workspace-switch 2"
+"Mod+E" = "workspace-switch 3"
+"Mod+R" = "workspace-switch 4"
+"Mod+T" = "workspace-switch 5"
+
+# Move windows to workspaces
+"Mod+Shift+Q" = "window-move-to-workspace 1"
+"Mod+Shift+W" = "window-move-to-workspace 2"
+"Mod+Shift+E" = "window-move-to-workspace 3"
+"Mod+Shift+R" = "window-move-to-workspace 4"
+"Mod+Shift+T" = "window-move-to-workspace 5"
+
+# Scratchpad
+"Mod+S" = "scratchpad-toggle"
+"Mod+Shift+S" = { action = "window-move-to-scratchpad", repeat = false }
+
+# Workspace navigation with mouse wheel
+"Mod+WheelUp" = "workspace-previous"
+"Mod+WheelDown" = "workspace-next"
+
+# Overview
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Hardware media controls
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+# ------------------------------------------------------------------------------
+# WINDOW RULES
+# ------------------------------------------------------------------------------
+
+# Terminal applications -> workspace 1
+[[window_rule]]
+match.app_id = '^(kitty|Alacritty|foot|wezterm)$'
+default_workspace = "1"
+
+# Browser applications -> workspace 2
+[[window_rule]]
+match.app_id = '^([Ff]irefox|[Tt]horium|brave-origin)$'
+default_workspace = "2"
+
+# File managers -> workspace 3
+[[window_rule]]
+match.app_id = '^(org.gnome.Nautilus|org.kde.dolphin|luciole|dev.noctalia.luciole)$'
+default_workspace = "3"
+
+# Spotify -> workspace 4
+[[window_rule]]
+match.app_id = '^([Ss]potify)$'
+default_workspace = "4"
+
+# Fade unfocused windows.
+[[window_rule]]
+match.is_focused = false
+opacity = 0.8
+
+# Focused windows remain fully opaque.
+[[window_rule]]
+match.is_focused = true
+opacity = 1.0
+
+# Terminal-specific blur.
+[[window_rule]]
+match.app_id = '^(kitty|foot)$'
+blur = true
+blur_client_requests = false
+
+# Browser windows remain opaque.
+[[window_rule]]
+match.app_id = '^(firefox|chromium|google-chrome|brave-browser|brave-origin)$'
+opacity = 1.0
+
+# Noctalia settings window.
+[[window_rule]]
+match.app_id = '^dev.noctalia.Noctalia$'
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# ------------------------------------------------------------------------------
+# NOCTALIA LAYER RULES
+# ------------------------------------------------------------------------------
+
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$'
+blur = true
+blur_popups = true
+blur_ignore_alpha = 0.5
+
+# ==============================================================================
+# END
+# ==============================================================================
+
+
+[include.optional]
+files = ["noctalia.toml"]
