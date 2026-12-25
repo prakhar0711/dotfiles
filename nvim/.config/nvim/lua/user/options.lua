@@ -85,9 +85,7 @@ vim.opt.showbreak = "↳ "
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 
--- File naming match exceptions
-vim.opt.isfname:append("@-@")
-vim.opt.lazyredraw = false
+-- vim.opt.lazyredraw = false
 
 -- =====================================================================
 -- 🛠️ AUTOMATED EVENT HANDLERS (AUTOCMDS)
@@ -100,7 +98,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	pattern = "*",
 	desc = "Highlight selection on yank",
 	callback = function()
-		vim.highlight.on_yank({ timeout = 150, visual = true })
+		vim.hl.hl_op({ timeout = 150, visual = true })
 	end,
 })
 

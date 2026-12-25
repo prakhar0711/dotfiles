@@ -18,7 +18,7 @@
 }
 {
     "label" : "logout",
-    "action" : "loginctl kill-session $XDG_SESSION_ID",
+    "action" : "/home/pp/.local/bin/session-logout",
     "text" : "Logout",
     "keybind" : "e"
 }

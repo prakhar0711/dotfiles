@@ -121,7 +121,7 @@ return {
 			dimInactive = false,
 			functionStyle = { italic = false },
 			keywordStyle = { italic = false },
-			transparent = true,
+			transparent = false,
 			colors = {
 				theme = { all = { ui = { bg_gutter = "none" } } },
 				palette = { sumiInk1 = "none" }, -- Wrapped syntax string
@@ -133,10 +133,10 @@ return {
 					return { fg = color, bg = c(color):blend(theme.ui.bg, 0.95):to_hex() }
 				end
 				return {
-					DiagnosticVirtualTextHint = makeDiagnosticColor(theme.diag.hint),
-					DiagnosticVirtualTextInfo = makeDiagnosticColor(theme.diag.info),
-					DiagnosticVirtualTextWarn = makeDiagnosticColor(theme.diag.warning),
-					DiagnosticVirtualTextError = makeDiagnosticColor(theme.diag.error),
+					-- DiagnosticVirtualTextHint = makeDiagnosticColor(theme.diag.hint),
+					-- DiagnosticVirtualTextInfo = makeDiagnosticColor(theme.diag.info),
+					-- DiagnosticVirtualTextWarn = makeDiagnosticColor(theme.diag.warning),
+					-- DiagnosticVirtualTextError = makeDiagnosticColor(theme.diag.error),
 					-- BlinkCmpMenu = { fg = theme.ui.float.fg_border, bg = "NONE" },
 					-- BlinkCmpMenuBorder = { fg = theme.ui.float.fg_border, bg = "NONE" },
 					-- BlinkCmpDoc = { fg = theme.ui.float.fg_border, bg = "NONE" },
@@ -213,5 +213,9 @@ return {
 			dim_inactive_windows = true,
 			styles = { transparency = false },
 		},
+	},
+	-- Lua
+	{
+		"tjdevries/colorbuddy.nvim",
 	},
 }

@@ -141,68 +141,69 @@ saturation = 1.0
 # ANIMATIONS
 # ------------------------------------------------------------------------------
 
+
 [animation]
 enabled = true
 duration_ms = 240
-curve = "0.16,1,0.3,1"
+curve = "0.23,1,0.32,1"
 
 # Window opening
 [animation.windows_in]
 enabled = true
 duration_ms = 220
-curve = "0.16,1,0.3,1"
+curve = "0.23,1,0.32,1"
 style = "popin"
-scale = 0.96
+scale = 0.85
 
 # Window closing
 [animation.windows_out]
 enabled = true
 duration_ms = 180
-curve = "easeout"
+curve = "0.23,1,0.32,1"
 style = "popin"
-scale = 0.98
+scale = 0.85
 
-# Window movement and scrolling layout reflow
+# Window movement
 [animation.windows_move]
 enabled = true
 duration_ms = 260
-curve = "0.16,1,0.3,1"
+curve = "0.25,1,0.5,1"
 
 # Window resizing
 [animation.windows_resize]
 enabled = true
 duration_ms = 240
-curve = "0.16,1,0.3,1"
+curve = "0.25,1,0.5,1"
 
-# Focus transitions and opacity changes
+# Window opacity / fading
 [animation.windows_opacity]
 enabled = true
 duration_ms = 160
-curve = "easeout"
+curve = "0.5,0.5,0.75,1"
 
 # Workspace transitions
 [animation.workspaces]
 enabled = true
 duration_ms = 300
 style = "slide"
-curve = "0.16,1,0.3,1"
+curve = "0.23,1,0.32,1"
 
 # Overview
 [animation.overview]
 enabled = true
 duration_ms = 280
-curve = "0.16,1,0.3,1"
-workspace_curve = "0.16,1,0.3,1"
+curve = "0.23,1,0.32,1"
+workspace_curve = "0.23,1,0.32,1"
 
 # Scratchpad
 [animation.scratchpad]
 enabled = true
 duration_ms = 220
-curve = "easeout"
+curve = "0.23,1,0.32,1"
 dim = 0.0
 blur = false
 
-# Noctalia handles its own layer animations.
+# Noctalia handles its own layer animations
 [animation.layers]
 enabled = false
 # ------------------------------------------------------------------------------

@@ -17,7 +17,7 @@ return {
 			severity_sort = true,
 			underline = { severity = vim.diagnostic.severity.ERROR },
 			signs = true,
-			virtual_text = { prefix = "  ● ", spacing = 8, source = "if_many" },
+			virtual_text = { spacing = 8, source = "if_many" },
 			float = {
 				focusable = false,
 				style = "minimal",
@@ -141,8 +141,6 @@ return {
 				"lua-language-server",
 				"rust-analyzer",
 				"clangd",
-				"jdtls",
-
 				-- Formatters (for conform.nvim)
 				"stylua",
 				"clang-format",
@@ -154,8 +152,9 @@ return {
 		require("mason-lspconfig").setup({
 			handlers = {
 				function(server_name)
-					-- Sourced automatically from after/lsp/<server>.lua and nvim-lspconfig defaults
-					vim.lsp.enable(server_name)
+					if server_name ~= "jdtls" then
+						vim.lsp.enable(server_name)
+					end
 				end,
 			},
 		})
