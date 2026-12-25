@@ -124,7 +124,7 @@ return {
 			transparent = false,
 			colors = {
 				theme = { all = { ui = { bg_gutter = "none" } } },
-				palette = { sumiInk1 = "none" }, -- Wrapped syntax string
+				palette = { sumiInk1 = "none", samuraiRed = "#C34043", roninYellow = "#DCA561" }, -- Wrapped syntax string
 			},
 			overrides = function(colors)
 				local theme = colors.theme
@@ -213,9 +213,5 @@ return {
 			dim_inactive_windows = true,
 			styles = { transparency = false },
 		},
-	},
-	-- Lua
-	{
-		"tjdevries/colorbuddy.nvim",
 	},
 }
