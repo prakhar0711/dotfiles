@@ -1,5 +1,5 @@
 local function ColorMyPencils(color)
-	color = color or "kanagawa"
+	color = color or "colorbuddy"
 
 	vim.cmd.colorscheme(color)
 
@@ -15,19 +15,19 @@ local function ColorMyPencils(color)
 	vim.api.nvim_set_hl(0, "TabLine", { fg = tabline.fg, bg = "none" })
 
 	-- Transparent BlinkCmp menus using the active theme's FloatBorder foreground
-	local float_border = vim.api.nvim_get_hl(0, { name = "FloatBorder", link = false })
-	local blink_groups = {
-		"BlinkCmpMenu",
-		"BlinkCmpMenuBorder",
-		"BlinkCmpDoc",
-		"BlinkCmpDocBorder",
-		"BlinkCmpSignatureHelp",
-		"BlinkCmpSignatureHelpBorder",
-	}
-
-	for _, group in ipairs(blink_groups) do
-		vim.api.nvim_set_hl(0, group, { fg = float_border.fg, bg = "none" })
-	end
+	-- local float_border = vim.api.nvim_get_hl(0, { name = "FloatBorder", link = false })
+	-- local blink_groups = {
+	-- 	"BlinkCmpMenu",
+	-- 	"BlinkCmpMenuBorder",
+	-- 	"BlinkCmpDoc",
+	-- 	"BlinkCmpDocBorder",
+	-- 	"BlinkCmpSignatureHelp",
+	-- 	"BlinkCmpSignatureHelpBorder",
+	-- }
+	--
+	-- for _, group in ipairs(blink_groups) do
+	-- 	vim.api.nvim_set_hl(0, group, { fg = float_border.fg, bg = "none" })
+	-- end
 end
 
 ColorMyPencils()

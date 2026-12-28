@@ -156,13 +156,13 @@ return {
 				auto_show_delay_ms = 500,
 				treesitter_highlighting = true,
 				window = {
-					border = "single",
+					border = "none",
 				},
 			},
 
 			menu = {
 				auto_show = true,
-				border = "single",
+				border = "none",
 
 				winhighlight = "Normal:BlinkCmpMenu,"
 					.. "FloatBorder:BlinkCmpMenuBorder,"
