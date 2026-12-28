@@ -15,7 +15,7 @@ return {
 			input = { enabled = true },
 			quickfile = { enabled = true },
 			scope = { enabled = true },
-			scroll = { enabled = true },
+			scroll = { enabled = false },
 			statuscolumn = { enabled = false },
 			animate = { enabled = false },
 			words = { enabled = true },
@@ -538,13 +538,13 @@ return {
 				end,
 				desc = "Select Scratch Buffer",
 			},
-			{
-				"<leader>n",
-				function()
-					Snacks.notifier.show_history()
-				end,
-				desc = "Notification History",
-			},
+			-- {
+			-- 	"<leader>n",
+			-- 	function()
+			-- 		Snacks.notifier.show_history()
+			-- 	end,
+			-- 	desc = "Notification History",
+			-- },
 			{
 				"<leader>cR",
 				function()

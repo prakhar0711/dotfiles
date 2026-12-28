@@ -14,12 +14,11 @@ vim.opt.undofile = false -- Enabled persistent undo storage history!
 
 -- Sync file transformations instantly if modified outside of Neovim
 vim.opt.autoread = true
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
 	group = vim.api.nvim_create_augroup("auto_checktime", { clear = true }),
 	callback = function()
-		if vim.fn.getcmdwintype() == "" then
-			vim.cmd("checktime")
-		end
+		vim.cmd("checktime")
 	end,
 })
 -- =====================================================================
@@ -57,7 +56,7 @@ vim.opt.smartcase = true
 -- =====================================================================
 -- 🧠 BEHAVIOR, PIPES & PERFORMANCE TIMERS
 -- =====================================================================
-vim.opt.updatetime = 200 -- Fast context evaluation (critical for diagnostics)
+vim.opt.updatetime = 300 -- Fast context evaluation (critical for diagnostics)
 vim.opt.timeoutlen = 300 -- Controls multi-key timeout actions speed
 
 vim.opt.clipboard = "unnamedplus"

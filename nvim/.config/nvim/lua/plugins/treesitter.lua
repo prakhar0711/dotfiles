@@ -104,11 +104,28 @@ return {
 	-- =====================================================================
 	{
 		"nvim-treesitter/nvim-treesitter-context",
-		event = { "BufReadPost", "BufNewFile" },
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+		},
+		event = "VeryLazy",
 		opts = {
 			enable = true,
-			max_lines = 0,
-			trim_scope = "inner",
+			multiwindow = false,
+
+			-- Maximum sticky context lines
+			max_lines = 5,
+
+			min_window_height = 20,
+			line_numbers = true,
+
+			-- Keep the innermost context
+			trim_scope = "outer",
+
+			-- Follow cursor movement
+			mode = "cursor",
+
+			-- No separator
+			separator = nil,
 		},
 	},
 }
