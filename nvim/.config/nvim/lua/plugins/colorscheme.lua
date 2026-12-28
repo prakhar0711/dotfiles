@@ -385,7 +385,7 @@ return {
 
 			-- Diagnostics (muted, readable)
 			Group.new("DiagnosticError", c.red, nil, s.none)
-			Group.new("DiagnosticWarn", c.orange, nil, s.none)
+			Group.new("DiagnosticWarn", c.yellow, nil, s.none)
 			Group.new("DiagnosticInfo", c.blue, nil, s.none)
 			Group.new("DiagnosticHint", c.cyan, nil, s.none)
 
@@ -397,12 +397,23 @@ return {
 			Group.new("leetcode_code", c.violet, c.bg_float)
 
 			local leetcode_fix = vim.api.nvim_create_augroup("LeetCodeHighlightFix", { clear = true })
-			vim.api.nvim_create_autocmd({ "ColorScheme", "BufEnter", "BufWinEnter", "TextChanged" }, {
+
+			local function fix_leetcode_highlights()
+				for _, name in ipairs(vim.fn.getcompletion("leetcode_dyn", "highlight")) do
+					if name:match("^leetcode_dyn") then
+						vim.api.nvim_set_hl(0, name, { fg = "#dcd7ba" })
+					end
+				end
+			end
+
+			vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter", "TextChanged" }, {
 				group = leetcode_fix,
-				callback = function()
-					vim.defer_fn(function()
-						vim.api.nvim_set_hl(0, "leetcode_dyn_p", { fg = "#dcd7ba" })
-					end, 100)
+				callback = function(args)
+					if vim.bo[args.buf].filetype ~= "leetcode.nvim" then
+						return
+					end
+
+					vim.defer_fn(fix_leetcode_highlights, 100)
 				end,
 			})
 		end,
