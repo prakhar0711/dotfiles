@@ -51,9 +51,9 @@ return {
 				-- end
 
 				-- Disable LSP semantic tokens so Treesitter has full control over colors
-				-- if client.server_capabilities then
-				-- 	client.server_capabilities.semanticTokensProvider = nil
-				-- end
+				if client.server_capabilities then
+					client.server_capabilities.semanticTokensProvider = nil
+				end
 				-- Snacks.nvim Picker-Powered LSP Navigation
 				map("n", "<leader>gd", function()
 					Snacks.picker.lsp_definitions()
