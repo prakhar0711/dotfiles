@@ -49,7 +49,7 @@ Group.new("Search", c.fg, c.bg_search)
 Group.new("IncSearch", c.gray0, c.orange, s.bold)
 Group.new("MatchParen", c.orange, c.bg_visual, s.bold)
 Group.new("NonText", c.border, nil)
-Group.new("EndOfBuffer", c.gray0, nil)
+Group.new("EndOfBuffer", c.border, nil)
 Group.new("Pmenu", c.fg_dim, c.bg_float)
 Group.new("PmenuSel", c.fg, c.bg_visual, s.bold)
 Group.new("PmenuThumb", nil, c.border)
@@ -68,6 +68,8 @@ Group.new("@variable.builtin", c.purple:light():light(), g.Normal)
 
 Group.new("@function.call.lua", c.blue:dark(), nil, nil)
 
+Group.new("@comment", c.gray_comment, nil, s.none)
+Group.new("Comment", c.gray_comment, nil, s.none)
 local leetcode_fix = vim.api.nvim_create_augroup("LeetCodeHighlightFix", { clear = true })
 vim.api.nvim_create_autocmd({ "ColorScheme", "BufEnter", "BufWinEnter", "TextChanged" }, {
 	group = leetcode_fix,
