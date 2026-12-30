@@ -223,6 +223,8 @@ enabled = false
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 
+"Mod+G" = "workspace-set-layout toggle scrolling master dwindle"
+
 # Lock screen
 "Mod+Shift+I" = { action = "spawn noctalia msg session lock", repeat = false }
 

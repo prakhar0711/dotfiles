@@ -1,5 +1,5 @@
 local function ColorMyPencils(color)
-	color = color or "colorbuddy-soft"
+	color = color or "colorbuddy-original"
 
 	vim.cmd.colorscheme(color)
 
