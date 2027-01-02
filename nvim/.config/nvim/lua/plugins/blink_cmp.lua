@@ -138,7 +138,7 @@ return {
 
 		signature = {
 			enabled = true,
-			window = { border = "single", treesitter_highlighting = true, show_documentation = true },
+			window = { border = "none", treesitter_highlighting = true, show_documentation = true },
 		},
 
 		appearance = {

@@ -204,21 +204,42 @@ end, opts("Navigate Up"))
 map("n", "<C-l>", function()
 	tmux_navigate("R", "wincmd l")
 end, opts("Navigate Right"))
+local sig_request_id = 0
 
------ blink cmp signature help remap using blink's own api
-map({ "i", "n" }, "<C-q>", function()
+vim.keymap.set({ "i", "n" }, "<C-q>", function()
+	-- Normal mode: use Neovim's built-in LSP signature help (also toggles closed if focused)
+	if vim.fn.mode():sub(1, 1) == "n" then
+		vim.lsp.buf.signature_help({
+			border = "single",
+			silent = false,
+		})
+		return
+	end
+
+	-- Insert mode: use blink.cmp's signature window
 	local blink = require("blink.cmp")
+
 	if blink.is_signature_visible() then
+		sig_request_id = sig_request_id + 1
 		blink.hide_signature()
 		return
 	end
 
-	blink.show_signature()
+	if not blink.show_signature() then
+		vim.notify(
+			"Signature help is disabled (set signature = { enabled = true })",
+			vim.log.levels.WARN,
+			{ title = "blink.cmp" }
+		)
+		return
+	end
 
-	-- Wait briefly for the LSP response before checking if the window opened
+	sig_request_id = sig_request_id + 1
+	local current_id = sig_request_id
+
 	vim.defer_fn(function()
-		if not blink.is_signature_visible() then
+		if current_id == sig_request_id and not blink.is_signature_visible() then
 			vim.notify("No signature help available", vim.log.levels.INFO, { title = "blink.cmp" })
 		end
-	end, 150)
-end, { desc = "Toggle Blink Signature Help" })
+	end, 300)
+end, { desc = "Toggle Signature Help (Blink in Insert, LSP in Normal)" })

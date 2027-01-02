@@ -70,6 +70,10 @@ Group.new("@function.call.lua", c.blue:dark(), nil, nil)
 
 Group.new("@comment", c.gray_comment, nil, s.none)
 Group.new("Comment", c.gray_comment, nil, s.none)
+
+Group.new("BlinkCmpMenuBorder", c.border, c.bg_float)
+Group.new("BlinkCmpDocBorder", c.border, c.bg_float)
+
 local leetcode_fix = vim.api.nvim_create_augroup("LeetCodeHighlightFix", { clear = true })
 vim.api.nvim_create_autocmd({ "ColorScheme", "BufEnter", "BufWinEnter", "TextChanged" }, {
 	group = leetcode_fix,
@@ -78,7 +82,12 @@ vim.api.nvim_create_autocmd({ "ColorScheme", "BufEnter", "BufWinEnter", "TextCha
 			vim.api.nvim_set_hl(0, "leetcode_dyn_p", { fg = "#dcdcdc", bg = "#1c1c1c" })
 			vim.api.nvim_set_hl(0, "leetcode_dyn_pre", { fg = "#666562", bg = "#1c1c1c" })
 			vim.api.nvim_set_hl(0, "leetcode_dyn_p_code", { fg = "#dcdcdc", bg = "#1c1c1c" })
+			vim.api.nvim_set_hl(0, "leetcode_dyn_ul_li", { fg = "#666562", bg = "#1c1c1c" })
 			vim.api.nvim_set_hl(0, "leetcode_normal", { fg = nil, bg = "#1c1c1c" })
+			vim.api.nvim_set_hl(0, "leetcode_case_focus_ok", { fg = "#000000", bg = "#99cc99" })
+			vim.api.nvim_set_hl(0, "leetcode_dyn_div_p_span", { fg = "#666562", bg = "#1c1c1c" })
+			vim.api.nvim_set_hl(0, "leetcode_dyn_div_ul_li", { fg = "#666562", bg = "#1c1c1c" })
+			vim.api.nvim_set_hl(0, "leetcode_dyn_div", { fg = "#666562", bg = "#1c1c1c" })
 		end, 100)
 	end,
 })
